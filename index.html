@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niraj Kumar — Web Developer, Meta Ads &amp; AI/ML Student</title>
+  <meta name="description" content="Portfolio of Niraj Kumar (Neeraj) — B.Tech CSE (AI & ML) student, freelance web developer, Meta Ads practitioner, Unity game developer (learning), and AI video creator based in Khagaria, Bihar." />
+  <meta name="author" content="Niraj Kumar" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%2310b981'/%3E%3Ctext x='18' y='23' font-family='Arial,sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%2305110d'%3ENK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Apply saved theme before first paint to prevent theme flash -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('nk-theme');
+        if (saved === 'light') document.documentElement.classList.add('light');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN (zero build step) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            bg: 'rgb(var(--c-bg) / <alpha-value>)',
+            surface: 'rgb(var(--c-surface) / <alpha-value>)',
+            card: 'rgb(var(--c-card) / <alpha-value>)',
+            line: 'rgb(var(--c-line) / <alpha-value>)',
+            ink: 'rgb(var(--c-ink) / <alpha-value>)',
+            muted: 'rgb(var(--c-muted) / <alpha-value>)',
+            accent: 'rgb(var(--c-accent) / <alpha-value>)',
+            accent2: 'rgb(var(--c-accent2) / <alpha-value>)',
+            onaccent: 'rgb(var(--c-onaccent) / <alpha-value>)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      /* Dark mode (default) */
+      --c-bg: 7 11 18;
+      --c-surface: 13 19 32;
+      --c-card: 17 24 39;
+      --c-line: 148 163 184;
+      --c-ink: 241 245 249;
+      --c-muted: 148 163 184;
+      --c-accent: 16 185 129;
+      --c-accent2: 34 211 238;
+      --c-onaccent: 4 17 13;
+      --line-alpha: 0.14;
+      --grid-alpha: 0.045;
+      --glow-a: rgba(16, 185, 129, 0.16);
+      --glow-b: rgba(34, 211, 238, 0.10);
+    }
+
+    html.light {
+      /* Light mode */
+      --c-bg: 248 250 252;
+      --c-surface: 255 255 255;
+      --c-card: 255 255 255;
+      --c-line: 15 23 42;
+      --c-ink: 15 23 42;
+      --c-muted: 71 85 105;
+      --c-accent: 5 150 105;
+      --c-accent2: 8 145 178;
+      --c-onaccent: 255 255 255;
+      --line-alpha: 0.11;
+      --grid-alpha: 0.045;
+      --glow-a: rgba(16, 185, 129, 0.14);
+      --glow-b: rgba(6, 182, 212, 0.10);
+    }
+
+    body {
+      background-color: rgb(var(--c-bg));
+      color: rgb(var(--c-ink));
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .b-hair { border-color: rgb(var(--c-line) / var(--line-alpha)); }
+
+    .hero-backdrop {
+      background-image:
+        radial-gradient(ellipse 60% 50% at 15% 10%, var(--glow-a), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 88% 20%, var(--glow-b), transparent 70%),
+        linear-gradient(to right, rgb(var(--c-line) / var(--grid-alpha)) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--c-line) / var(--grid-alpha)) 1px, transparent 1px);
+      background-size: auto, auto, 48px 48px, 48px 48px;
+      background-position: center, center, top center, top center;
+    }
+
+    .glass-card {
+      background-color: rgb(var(--c-card) / 0.72);
+      border: 1px solid rgb(var(--c-line) / var(--line-alpha));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    html.light .glass-card {
+      background-color: rgb(var(--c-card) / 0.92);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-lift {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      border-color: rgb(var(--c-accent) / 0.5);
+      box-shadow: 0 16px 36px -18px rgb(var(--c-accent) / 0.28);
+    }
+
+    .chip {
+      border: 1px solid rgb(var(--c-line) / var(--line-alpha));
+      background-color: rgb(var(--c-surface) / 0.75);
+      color: rgb(var(--c-muted));
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: rgb(var(--c-accent));
+      border-color: rgb(var(--c-accent));
+      color: rgb(var(--c-onaccent));
+    }
+
+    /* Scroll reveal */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.45; }
+    }
+    .status-pulse { animation: pulse-dot 2s ease-in-out infinite; }
+
+    /* Focus visibility */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid rgb(var(--c-accent));
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .card-lift, .card-lift:hover { transition: none; transform: none; }
+      .status-pulse { animation: none; }
+    }
+  </style>
+</head>
+<body id="top" class="font-sans antialiased selection:bg-accent/25 selection:text-ink">
+
+  <!-- Skip link for keyboard accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-onaccent">
+    Skip to main content
+  </a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 border-b b-hair bg-bg/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-2.5 group" aria-label="Niraj Kumar — Home">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-accent font-display text-sm font-extrabold text-onaccent shadow-sm transition-transform group-hover:scale-105">
+          NK
+        </span>
+        <span class="leading-tight">
+          <span class="block font-display text-sm font-bold tracking-tight">Niraj Kumar</span>
+          <span class="block font-mono text-[10px] text-muted">dev · meta ads · ai/ml</span>
+        </span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+        <a href="#about" class="rounded-lg px-3 py-2 text-sm text-muted hover:text-ink transition-colors">About</a>
+        <a href="#skills" class="rounded-lg px-3 py-2 text-sm text-muted hover:text-ink transition-colors">Skills</a>
+        <a href="#projects" class="rounded-lg px-3 py-2 text-sm text-muted hover:text-ink transition-colors">Projects</a>
+        <a href="#journey" class="rounded-lg px-3 py-2 text-sm text-muted hover:text-ink transition-colors">Journey</a>
+        <a href="#services" class="rounded-lg px-3 py-2 text-sm text-muted hover:text-ink transition-colors">Services</a>
+        <a href="#contact" class="rounded-lg px-3 py-2 text-sm text-muted hover:text-ink transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Theme toggle -->
+        <button
+          id="themeToggle"
+          type="button"
+          class="grid h-9 w-9 place-items-center rounded-lg border b-hair bg-surface/70 text-muted hover:text-ink hover:border-accent/50 transition-colors"
+          aria-label="Switch to light mode"
+          title="Toggle dark / light theme"
+        >
+          <!-- Sun (shown in dark mode) -->
+          <svg id="iconSun" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon (shown in light mode) -->
+          <svg id="iconMoon" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-onaccent hover:opacity-90 transition-opacity">
+          Hire Me
+        </a>
+
+        <!-- Mobile hamburger -->
+        <button
+          id="menuBtn"
+          type="button"
+          class="md:hidden grid h-9 w-9 place-items-center rounded-lg border b-hair bg-surface/70 text-ink hover:border-accent/50 transition-colors"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <svg id="menuOpenIcon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg id="menuCloseIcon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <nav id="mobileMenu" class="hidden md:hidden border-t b-hair bg-surface/95 backdrop-blur-xl" aria-label="Mobile navigation">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-1">
+        <a href="#about" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-bg hover:text-ink">About</a>
+        <a href="#skills" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-bg hover:text-ink">Skills</a>
+        <a href="#projects" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-bg hover:text-ink">Projects</a>
+        <a href="#journey" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-bg hover:text-ink">Journey</a>
+        <a href="#services" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-bg hover:text-ink">Services</a>
+        <a href="#contact" class="mobile-link rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-bg hover:text-ink">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero-backdrop relative overflow-hidden border-b b-hair">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <!-- Left column -->
+          <div class="lg:col-span-7 reveal">
+            <div class="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5 font-mono text-xs font-medium text-accent">
+              <span class="relative flex h-2 w-2">
+                <span class="status-pulse absolute inline-flex h-full w-full rounded-full bg-accent"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+              </span>
+              Available for Websites &amp; Meta Ads
+            </div>
+
+            <h1 class="mt-6 font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight">
+              Hi, I&rsquo;m <span class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">Niraj Kumar</span>
+              <span class="mt-2 block text-2xl sm:text-3xl lg:text-[2.1rem] font-bold text-muted">
+                Websites, Meta Ads &amp; AI/ML Engineering
+              </span>
+            </h1>
+
+            <p class="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-muted">
+              1st-year B.Tech CSE (AI &amp; ML) student building fast, mobile-friendly websites and WhatsApp-focused Meta Ads inquiry campaigns for local businesses — alongside Unity 3D games and AI short-form videos.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a href="#projects" class="inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-onaccent shadow-lg shadow-accent/20 hover:opacity-90 transition-all">
+                <span>View Live Projects</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7"></path>
+                </svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 rounded-xl border b-hair bg-surface/80 px-6 py-3.5 text-sm font-semibold text-ink hover:border-accent/60 transition-colors">
+                Get in Touch
+              </a>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Khagaria / Motihari, Bihar
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="h-3.5 w-3.5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                Hindi &amp; English
+              </span>
+            </div>
+          </div>
+
+          <!-- Right column: verified highlights snapshot card -->
+          <div class="lg:col-span-5 reveal">
+            <div class="glass-card rounded-2xl p-6 shadow-2xl shadow-black/20">
+              <div class="flex items-center justify-between border-b b-hair pb-4">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-rose-400/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="font-mono text-[11px] text-muted">verified_snapshot.json</span>
+              </div>
+
+              <ul class="mt-5 space-y-3" aria-label="Verified highlights">
+                <li class="flex items-center gap-3 rounded-xl border b-hair bg-bg/60 px-3.5 py-2.5">
+                  <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20"></path></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold">3 Live Deployments</p>
+                    <p class="text-xs text-muted truncate">Netlify &amp; Vercel production sites</p>
+                  </div>
+                </li>
+                <li class="flex items-center gap-3 rounded-xl border b-hair bg-bg/60 px-3.5 py-2.5">
+                  <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent2/15 text-accent2">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold">Meta Ads (FB &amp; IG)</p>
+                    <p class="text-xs text-muted truncate">Local awareness &amp; WhatsApp inquiry funnels</p>
+                  </div>
+                </li>
+                <li class="flex items-center gap-3 rounded-xl border b-hair bg-bg/60 px-3.5 py-2.5">
+                  <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"></path></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold">SIH 2026 Presenter</p>
+                    <p class="text-xs text-muted truncate">Internal presentation with Team Pookie Coders</p>
+                  </div>
+                </li>
+                <li class="flex items-center gap-3 rounded-xl border b-hair bg-bg/60 px-3.5 py-2.5">
+                  <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent2/15 text-accent2">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold">Unity 6 Game In Progress</p>
+                    <p class="text-xs text-muted truncate">3D stunt &amp; parkour · URP · C#</p>
+                  </div>
+                </li>
+                <li class="flex items-center gap-3 rounded-xl border b-hair bg-bg/60 px-3.5 py-2.5">
+                  <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold">AI Video Creator</p>
+                    <p class="text-xs text-muted truncate">YouTube, Reels &amp; Shorts storytelling</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">01 / About Me</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">Practical builder focused on real local impact</h2>
+        </div>
+
+        <div class="mt-10 grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7 space-y-4 text-[15px] sm:text-base leading-relaxed text-muted reveal">
+            <p>
+              I&rsquo;m <strong class="text-ink font-semibold">Niraj Kumar</strong> (also known as Neeraj), a 1st-year B.Tech Computer Science &amp; Engineering (AI &amp; ML) student at <strong class="text-ink font-semibold">Government Engineering College, Khagaria</strong> (affiliated with Bihar Engineering University, Patna), originally from <strong class="text-ink font-semibold">Motihari, Champaran, Bihar</strong>.
+            </p>
+            <p>
+              Alongside my engineering studies, I work with local businesses — clinics, hotels, venues, and retail showrooms — to help them get online and generate real customer inquiries. I combine fast, mobile-first landing pages (with practical essentials like WhatsApp inquiry buttons and Google Maps directions) with targeted <strong class="text-ink font-semibold">Meta Ads (Facebook &amp; Instagram)</strong> campaigns designed for local reach.
+            </p>
+            <p>
+              I believe in learning by shipping. I sharpen my core CS and web fundamentals daily through college coursework, <strong class="text-ink font-semibold">Apna College</strong> (Sigma &amp; Prime batches), and <strong class="text-ink font-semibold">NPTEL</strong> lectures — while exploring Unity 3D game development and multi-scene AI video storytelling on the side.
+            </p>
+          </div>
+
+          <aside class="lg:col-span-5 reveal">
+            <div class="glass-card rounded-2xl p-6 space-y-3.5 text-sm">
+              <h3 class="font-display text-base font-bold text-ink">Quick Profile</h3>
+              <dl class="divide-y divide-[rgb(var(--c-line)/0.12)]">
+                <div class="flex justify-between gap-4 py-2.5">
+                  <dt class="text-muted">Full Name</dt>
+                  <dd class="font-medium text-right">Niraj Kumar (Neeraj)</dd>
+                </div>
+                <div class="flex justify-between gap-4 py-2.5">
+                  <dt class="text-muted">Degree</dt>
+                  <dd class="font-medium text-right">B.Tech CSE (AI &amp; ML), 2026&ndash;2030</dd>
+                </div>
+                <div class="flex justify-between gap-4 py-2.5">
+                  <dt class="text-muted">College</dt>
+                  <dd class="font-medium text-right">GEC Khagaria (BEU, Patna)</dd>
+                </div>
+                <div class="flex justify-between gap-4 py-2.5">
+                  <dt class="text-muted">Location</dt>
+                  <dd class="font-medium text-right">Khagaria &amp; Motihari, Bihar</dd>
+                </div>
+                <div class="flex justify-between gap-4 py-2.5">
+                  <dt class="text-muted">Languages</dt>
+                  <dd class="font-medium text-right">Hindi (Native), English (Working)</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Beyond Code compact row -->
+        <div class="mt-8 glass-card rounded-2xl px-5 py-4 flex flex-wrap items-center gap-3 reveal">
+          <span class="font-mono text-xs uppercase tracking-wider text-accent mr-1">Beyond Code:</span>
+          <span class="chip rounded-full px-3 py-1 text-xs font-medium">Morning Calisthenics &amp; Fitness</span>
+          <span class="chip rounded-full px-3 py-1 text-xs font-medium">Gaming (Free Fire MAX)</span>
+          <span class="chip rounded-full px-3 py-1 text-xs font-medium">Classic Hindi Ghazals, Bollywood &amp; English Music</span>
+          <span class="chip rounded-full px-3 py-1 text-xs font-medium">MCU Films</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section id="skills" class="py-16 sm:py-24 border-y b-hair bg-surface/40">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">02 / Technical Skills &amp; Tools</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">What I build &amp; run with</h2>
+          <p class="mt-3 max-w-2xl text-sm sm:text-base text-muted">
+            Grouped across web development, local digital marketing, core computer science, Unity game development, cloud tools, and AI-assisted creative workflows.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Web Development -->
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent/15 text-accent">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              </span>
+              <h3 class="font-display text-lg font-bold">Web Development</h3>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">HTML5</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">CSS3</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">JavaScript</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Tailwind CSS</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Node.js</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Responsive Landing Page Design</li>
+            </ul>
+          </article>
+
+          <!-- Digital Marketing & Ads -->
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent2/15 text-accent2">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+              </span>
+              <h3 class="font-display text-lg font-bold">Digital Marketing &amp; Ads</h3>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Meta Ads (FB &amp; IG Campaigns)</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Meta Business Manager</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">WhatsApp Business Inquiry Ads</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Local Lead Funnel Setup</li>
+            </ul>
+          </article>
+
+          <!-- Programming & Core CS -->
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent/15 text-accent">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>
+              </span>
+              <h3 class="font-display text-lg font-bold">Programming &amp; Core CS</h3>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">C</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Python</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">C#</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">DSA</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">AI &amp; ML Fundamentals</li>
+            </ul>
+          </article>
+
+          <!-- Game Development -->
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent2/15 text-accent2">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"></rect><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path></svg>
+              </span>
+              <h3 class="font-display text-lg font-bold">Game Development</h3>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Unity 6 LTS</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Universal Render Pipeline (URP)</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">C# Gameplay Scripting</li>
+            </ul>
+          </article>
+
+          <!-- Tools, Cloud & AI Workflow -->
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent/15 text-accent">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+              </span>
+              <h3 class="font-display text-lg font-bold">Tools, Cloud &amp; AI Workflow</h3>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">VS Code</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">GitHub</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Vercel</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Netlify</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Claude Code</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Google Antigravity</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Google AI Studio</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Freebuff</li>
+            </ul>
+          </article>
+
+          <!-- Media / Creative -->
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent2/15 text-accent2">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+              </span>
+              <h3 class="font-display text-lg font-bold">Media / Creative</h3>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">Multi-scene AI Video Production</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">YouTube, Reels &amp; Shorts</li>
+              <li class="chip rounded-lg px-2.5 py-1 font-mono text-xs">KineMaster (prior mobile editing)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section id="projects" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between reveal">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">03 / Projects Showcase</p>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">Selected builds &amp; deployments</h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn rounded-lg border b-hair bg-surface/70 px-3 py-1.5 font-mono text-xs font-medium text-muted hover:text-ink transition-colors" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn rounded-lg border b-hair bg-surface/70 px-3 py-1.5 font-mono text-xs font-medium text-muted hover:text-ink transition-colors" data-filter="live" aria-pressed="false">Live Web</button>
+            <button type="button" class="filter-btn rounded-lg border b-hair bg-surface/70 px-3 py-1.5 font-mono text-xs font-medium text-muted hover:text-ink transition-colors" data-filter="dev" aria-pressed="false">In Development</button>
+            <button type="button" class="filter-btn rounded-lg border b-hair bg-surface/70 px-3 py-1.5 font-mono text-xs font-medium text-muted hover:text-ink transition-colors" data-filter="academic" aria-pressed="false">Academic &amp; Concepts</button>
+            <button type="button" class="filter-btn rounded-lg border b-hair bg-surface/70 px-3 py-1.5 font-mono text-xs font-medium text-muted hover:text-ink transition-colors" data-filter="creative" aria-pressed="false">Creative / AI</button>
+          </div>
+        </div>
+
+        <p id="filterStatus" class="mt-4 font-mono text-xs text-muted" aria-live="polite">Showing 9 projects</p>
+
+        <!--
+          OPTIONAL SCREENSHOTS:
+          Each card uses a clean CSS/SVG visual mockup inside its `.project-thumb` container.
+          To drop in real screenshots later, replace the contents of `.project-thumb` with:
+          <img src="images/your-screenshot.webp" alt="Project name preview" class="h-full w-full object-cover" loading="lazy" />
+        -->
+        <div id="projectsGrid" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+          <!-- 1. Hotel Shree RC Vatika (Live) -->
+          <article class="project-card glass-card card-lift rounded-2xl p-5 flex flex-col reveal" data-category="live">
+            <div class="project-thumb relative h-40 overflow-hidden rounded-xl border b-hair bg-gradient-to-br from-emerald-950/90 via-slate-900 to-amber-950/60 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/40 px-2 py-0.5 font-mono text-[10px] text-emerald-300">hotel-shree-rc-vatika</span>
+                <span class="flex gap-1"><span class="h-2 w-2 rounded-full bg-emerald-400"></span><span class="h-2 w-2 rounded-full bg-amber-300/70"></span></span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="h-2.5 w-2/3 rounded bg-amber-300/80"></div>
+                <div class="h-2 w-1/2 rounded bg-white/25"></div>
+                <div class="mt-2 grid grid-cols-3 gap-1.5 pt-1">
+                  <div class="h-8 rounded border border-white/10 bg-white/10"></div>
+                  <div class="h-8 rounded border border-white/10 bg-white/10"></div>
+                  <div class="h-8 rounded border border-amber-300/30 bg-amber-400/20"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Live
+              </span>
+              <span class="font-mono text-[11px] text-muted">Dec 2026</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-bold">Hotel Shree RC Vatika</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted flex-1">
+              Responsive bilingual (EN / हिंदी) hotel and wedding lawn website for Hotel Shree RC Vatika in Motihari — built with live customization, an INR booking calculator, room &amp; menu sections, photo gallery, embedded Google Maps, and WhatsApp inquiry integration.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">HTML</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">CSS</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">JavaScript</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Responsive Design</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Netlify</li>
+            </ul>
+            <a href="https://hotel-shree-rc-vatika.netlify.app/" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-onaccent hover:opacity-90 transition-opacity">
+              Visit Live Site
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path></svg>
+            </a>
+          </article>
+
+          <!-- 2. VK Garden Motihari (Live) -->
+          <article class="project-card glass-card card-lift rounded-2xl p-5 flex flex-col reveal" data-category="live">
+            <div class="project-thumb relative h-40 overflow-hidden rounded-xl border b-hair bg-gradient-to-br from-teal-950/90 via-emerald-950/80 to-slate-900 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/40 px-2 py-0.5 font-mono text-[10px] text-teal-200">vk-garden-motihari</span>
+                <span class="grid h-6 w-6 place-items-center rounded-md border border-teal-300/30 font-display text-[10px] font-bold text-teal-200">VK</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="h-2.5 w-3/5 rounded bg-teal-300/80"></div>
+                <div class="h-2 w-2/5 rounded bg-white/25"></div>
+                <div class="mt-2 flex gap-2 pt-1">
+                  <div class="h-6 w-20 rounded-md bg-emerald-400/30 border border-emerald-300/30"></div>
+                  <div class="h-6 w-16 rounded-md bg-white/10 border border-white/15"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Live
+              </span>
+              <span class="font-mono text-[11px] text-muted">Netlify</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-bold">VK Garden Motihari</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted flex-1">
+              Live responsive hotel and event lawn website deployed on Netlify for VK Garden in Arya Nagar, Motihari — built for clean mobile presentation, easy navigation across venue spaces and gallery, and quick directions.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Web Development</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Responsive UI</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Netlify</li>
+            </ul>
+            <a href="https://vk-garden-motihari.netlify.app/" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-onaccent hover:opacity-90 transition-opacity">
+              Visit Live Site
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path></svg>
+            </a>
+          </article>
+
+          <!-- 3. SmileCare Dental Clinic (Live) -->
+          <article class="project-card glass-card card-lift rounded-2xl p-5 flex flex-col reveal" data-category="live">
+            <div class="project-thumb relative h-40 overflow-hidden rounded-xl border b-hair bg-gradient-to-br from-cyan-950/90 via-sky-950/80 to-slate-900 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/40 px-2 py-0.5 font-mono text-[10px] text-cyan-200">smilecare-dental</span>
+                <svg class="h-5 w-5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              </div>
+              <div class="grid grid-cols-2 gap-2 items-end">
+                <div class="space-y-1.5">
+                  <div class="h-2.5 w-full rounded bg-cyan-300/80"></div>
+                  <div class="h-2 w-4/5 rounded bg-white/25"></div>
+                  <div class="h-5 w-2/3 rounded bg-cyan-400/30 border border-cyan-300/30"></div>
+                </div>
+                <div class="h-16 rounded-lg border border-cyan-300/25 bg-cyan-400/10 grid place-items-center">
+                  <div class="h-8 w-8 rounded-full border-2 border-cyan-300/60"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>Live
+              </span>
+              <span class="font-mono text-[11px] text-muted">Sept 2026</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-bold">SmileCare Dental Clinic</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted flex-1">
+              Responsive dental clinic landing page designed and deployed on Vercel for local client outreach, focused on clean presentation and mobile usability.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">HTML</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">CSS</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">JavaScript</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Tailwind CSS</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Vercel</li>
+            </ul>
+            <a href="https://smilecare-dental-clinic-1.vercel.app" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-onaccent hover:opacity-90 transition-opacity">
+              Visit Live Site
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path></svg>
+            </a>
+          </article>
+
+          <!-- 4. Yamuna Prasad Krishna Kumar Jewellers (Local Full-Stack Build) -->
+          <article class="project-card glass-card card-lift rounded-2xl p-5 flex flex-col reveal" data-category="dev">
+            <div class="project-thumb relative h-40 overflow-hidden rounded-xl border b-hair bg-gradient-to-br from-amber-950/90 via-stone-900 to-slate-950 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/45 px-2 py-0.5 font-mono text-[10px] text-amber-200">ypkk-jewellers · full-stack</span>
+                <svg class="h-5 w-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3"></polygon></svg>
+              </div>
+              <div class="space-y-2">
+                <div class="h-2.5 w-3/4 rounded bg-amber-300/75"></div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="h-10 rounded border border-amber-300/25 bg-amber-400/10"></div>
+                  <div class="h-10 rounded border border-amber-300/25 bg-amber-400/10"></div>
+                  <div class="h-10 rounded border border-white/15 bg-white/5"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-accent2/35 bg-accent2/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent2">
+                Full-Stack Build
+              </span>
+              <span class="font-mono text-[11px] text-muted">Dec 2026</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-bold">Yamuna Prasad Krishna Kumar Jewellers</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted flex-1">
+              Bilingual (EN / हिंदी) showroom website and admin panel built locally with Node.js for a Motihari jeweller — featuring a live gold &amp; silver budget estimator, wishlist drawer, showroom video reel, WhatsApp concierge, and Netlify/Vercel/Render deployment configs ready.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Node.js</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Admin Panel</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Bilingual UI</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">WhatsApp</li>
+            </ul>
+            <a href="https://maps.app.goo.gl/zQBFgKBeTU5KHJzg8" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border b-hair bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:border-accent/60 transition-colors">
+              Map Reference
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </a>
+          </article>
+
+          <!-- 5. 3D Car Stunt & Parkour Android Game -->
+          <article class="project-card glass-card card-lift rounded-2xl p-5 flex flex-col reveal" data-category="dev">
+            <div class="project-thumb relative h-40 overflow-hidden rounded-xl border b-hair bg-gradient-to-br from-indigo-950/90 via-slate-900 to-cyan-950/80 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/40 px-2 py-0.5 font-mono text-[10px] text-indigo-200">unity-6-urp</span>
+                <span class="font-mono text-[10px] text-cyan-300">55+ ramps</span>
+              </div>
+              <svg class="h-20 w-full text-cyan-300/80" viewBox="0 0 240 80" fill="none" aria-hidden="true">
+                <path d="M10 68 L65 68 Q95 68 115 44 L155 20 Q175 10 215 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M10 74 L230 74" stroke="rgba(148,163,184,0.3)" stroke-width="1.5" stroke-dasharray="4 4"></path>
+                <rect x="42" y="54" width="26" height="10" rx="3" fill="rgba(34,211,238,0.45)" stroke="currentColor" stroke-width="1.5"></rect>
+                <circle cx="48" cy="66" r="3.5" fill="#0f172a" stroke="currentColor" stroke-width="1.5"></circle>
+                <circle cx="62" cy="66" r="3.5" fill="#0f172a" stroke="currentColor" stroke-width="1.5"></circle>
+                <circle cx="176" cy="14" r="5" fill="rgba(16,185,129,0.5)" stroke="#10b981" stroke-width="1.5"></circle>
+              </svg>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-accent2/35 bg-accent2/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent2">
+                In Development
+              </span>
+              <span class="font-mono text-[11px] text-muted">Dec 2026</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-bold">3D Car Stunt &amp; Parkour Android Game</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted flex-1">
+              Mobile 3D stunt and parkour game being built in Unity 6 LTS with URP and C#, architected around 12 original vehicles and 55+ modular ramp levels.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Unity 6 LTS</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">URP</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">C#</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Android Game Dev</li>
+            </ul>
+            <span class="mt-5 inline-flex items-center justify-center rounded-xl border b-hair bg-bg/50 px-4 py-2.5 font-mono text-xs text-muted">
+              Build in Progress
+            </span>
+          </article>
+
+          <!-- 6. Faculty Feedback & Course Evaluation Portal -->
+          <article class="project-card glass-card card-lift rounded-2xl p-5 flex flex-col reveal" data-category="academic">
+            <div class="project-thumb relative h-40 overflow-hidden rounded-xl border b-hair bg-gradient-to-br from-slate-900 via-emerald-950/70 to-slate-950 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/40 px-2 py-0.5 font-mono text-[10px] text-emerald-200">group-25 · portal</span>
+                <span class="font-mono text-[10px] text-muted">dashboard</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2 items-end h-20">
+                <div class="rounded-t bg-emerald-400/40 h-[52%] border-t border-emerald-300/60"></div>
+                <div class="rounded-t bg-emerald-400/60 h-[78%] border-t border-emerald-300/80"></div>
+                <div class="rounded-t bg-cyan-400/50 h-[64%] border-t border-cyan-300/70"></div>
+                <div class="rounded-t bg-emerald-400/75 h-[92%] border-t border-emerald-200"></div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border b-hair bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted">
+                College Project
+              </span>
+              <span class="font-mono text-[11px] text-muted">Sept 2026</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-bold">Faculty Feedback &amp; Course Evaluation Portal</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted flex-1">
+              Led Group 25 in building a course evaluation portal featuring student rating sliders, an administrative scorecard dashboard, and an AI sentiment analyzer concept.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Team Lead</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Web App</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Dashboard UI</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">AI Sentiment</li>
+            </ul>
+            <span class="mt-5 inline-flex items-center justify-center rounded-xl border b-hair bg-bg/50 px-4 py-2.5 font-mono text-xs text-muted">
+              Academic Submission
+            </span>
+          </article>
+
+          <!-- 7. Jewelry Shop Landing Page Concepts -->
+          <article class="project-card glass-card card-lift rounded-2xl p-5 flex flex-col reveal" data-category="academic">
+            <div class="project-thumb relative h-40 overflow-hidden rounded-xl border b-hair bg-gradient-to-br from-stone-900 via-amber-950/60 to-slate-900 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/40 px-2 py-0.5 font-mono text-[10px] text-amber-200">2 layout variants</span>
+                <span class="font-mono text-[10px] text-muted">html / css</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-lg border border-white/15 bg-white/10 p-2 space-y-1.5">
+                  <div class="h-2 w-2/3 rounded bg-white/50"></div>
+                  <div class="h-1.5 w-full rounded bg-white/20"></div>
+                  <div class="h-6 rounded bg-white/10"></div>
+                </div>
+                <div class="rounded-lg border border-amber-300/35 bg-amber-500/15 p-2 space-y-1.5">
+                  <div class="h-2 w-2/3 rounded bg-amber-300/80"></div>
+                  <div class="h-1.5 w-full rounded bg-amber-200/30"></div>
+                  <div class="h-6 rounded bg-amber-300/20"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border b-hair bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted">
+                Design Concepts
+              </span>
+              <span class="font-mono text-[11px] text-muted">Dec 2026</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-bold">Jewelry Shop Landing Page Concepts</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted flex-1">
+              Two HTML landing page reference designs for a local jewelry store (one clean/minimal and one elaborate royal layout), integrated with a Google Maps location reference.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">HTML</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">CSS</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">UI Concepts</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Local Business</li>
+            </ul>
+            <a href="https://maps.app.goo.gl/zQBFgKBeTU5KHJzg8" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border b-hair bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:border-accent/60 transition-colors">
+              Map Reference
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </a>
+          </article>
+
+          <!-- 8. Interactive Animated Birthday Webpage -->
+          <article class="project-card glass-card card-lift rounded-2xl p-5 flex flex-col reveal" data-category="academic">
+            <div class="project-thumb relative h-40 overflow-hidden rounded-xl border b-hair bg-gradient-to-br from-rose-950/85 via-fuchsia-950/60 to-slate-900 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/40 px-2 py-0.5 font-mono text-[10px] text-rose-200">interactive-ui</span>
+                <svg class="h-4 w-4 text-rose-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7-4.5-9.2-8.7C1 8.8 3.4 5 7 5c2.1 0 3.7 1.1 5 2.7C13.3 6.1 14.9 5 17 5c3.6 0 6 3.8 4.2 7.3C19 16.5 12 21 12 21z"></path></svg>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="h-10 rounded border border-rose-300/25 bg-rose-400/15"></div>
+                <div class="h-10 rounded border border-rose-300/25 bg-fuchsia-400/15"></div>
+                <div class="h-10 rounded border border-rose-300/25 bg-rose-400/15"></div>
+              </div>
+              <div class="flex gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-rose-300/70"></span>
+                <span class="h-2 w-12 rounded-full bg-white/25"></span>
+                <span class="h-2 w-2 rounded-full bg-amber-300/70 ml-auto"></span>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border b-hair bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted">
+                Mini Project
+              </span>
+              <span class="font-mono text-[11px] text-muted">Oct 2026</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-bold">Interactive Animated Birthday Webpage</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted flex-1">
+              Creative frontend experience featuring rose-petal animations, a 6-photo gallery layout, and a custom interactive quiz.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">HTML</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">CSS Animations</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">JavaScript</li>
+            </ul>
+            <span class="mt-5 inline-flex items-center justify-center rounded-xl border b-hair bg-bg/50 px-4 py-2.5 font-mono text-xs text-muted">
+              Frontend Mini Project
+            </span>
+          </article>
+
+          <!-- 9. AI Video & Visual Storytelling -->
+          <article class="project-card glass-card card-lift rounded-2xl p-5 flex flex-col reveal" data-category="creative">
+            <div class="project-thumb relative h-40 overflow-hidden rounded-xl border b-hair bg-gradient-to-br from-emerald-950/80 via-cyan-950/70 to-indigo-950/80 p-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/40 px-2 py-0.5 font-mono text-[10px] text-cyan-200">reels · shorts · yt</span>
+                <span class="font-mono text-[10px] text-emerald-300">multi-scene</span>
+              </div>
+              <div class="grid place-items-center my-1">
+                <div class="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/10">
+                  <svg class="h-5 w-5 text-white translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="h-1.5 flex-1 rounded bg-accent"></span>
+                <span class="h-1.5 flex-1 rounded bg-accent2/70"></span>
+                <span class="h-1.5 w-8 rounded bg-white/25"></span>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                Ongoing
+              </span>
+              <span class="font-mono text-[11px] text-muted">Creative / AI</span>
+            </div>
+            <h3 class="mt-3 font-display text-xl font-bold">AI Video &amp; Visual Storytelling</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted flex-1">
+              Producing multi-scene AI-generated videos for YouTube, Instagram Reels, and Shorts across Studio Ghibli, 3D Pixar, Japanese anime, and photorealistic styles — including recurring series/characters such as <em>Dadi Ki Seekh &ndash; Save Our Environment</em>, <em>Kohre Wali Raat Aur Aakhiri Auto</em>, <em>Shizuka</em>, <em>Angry Aanta</em>, and <em>Ria</em>.
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">AI Video</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Storytelling</li>
+              <li class="chip rounded-md px-2 py-0.5 font-mono text-[11px]">Reels &amp; Shorts</li>
+            </ul>
+            <span class="mt-5 inline-flex items-center justify-center rounded-xl border b-hair bg-bg/50 px-4 py-2.5 font-mono text-xs text-muted">
+              Ongoing Content Series
+            </span>
+          </article>
+        </div>
+
+        <!-- Subtle note on earlier prototype -->
+        <p class="mt-6 text-xs text-muted font-mono reveal">
+          * Earlier hospitality prototype note: an initial Motihari hotel landing page prototype was also built referencing V2 Retail Ltd.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== JOURNEY / TIMELINE ==================== -->
+    <section id="journey" class="py-16 sm:py-24 border-y b-hair bg-surface/40">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">04 / Education, Hackathons &amp; Certifications</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">Learning &amp; milestones</h2>
+        </div>
+
+        <ol class="mt-10 relative border-l b-hair ml-3 sm:ml-4 space-y-7">
+          <li class="pl-6 sm:pl-8 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent bg-bg"></span>
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <span class="font-mono text-xs text-accent">2026 &ndash; 2030</span>
+              <h3 class="mt-1 font-display text-lg font-bold">B.Tech in Computer Science &amp; Engineering (AI &amp; ML)</h3>
+              <p class="mt-1 text-sm text-muted">Government Engineering College, Khagaria &middot; Affiliated with Bihar Engineering University, Patna</p>
+            </div>
+          </li>
+
+          <li class="pl-6 sm:pl-8 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent2 bg-bg"></span>
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <span class="font-mono text-xs text-accent2">Sept 2026</span>
+              <h3 class="mt-1 font-display text-lg font-bold">Smart India Hackathon (SIH) 2026</h3>
+              <p class="mt-1 text-sm text-muted">Registered representing the CSE department and delivered a college-level internal presentation with team <strong class="text-ink font-semibold">Pookie Coders</strong>.</p>
+            </div>
+          </li>
+
+          <li class="pl-6 sm:pl-8 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent bg-bg"></span>
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <span class="font-mono text-xs text-accent">Certification</span>
+              <h3 class="mt-1 font-display text-lg font-bold">SEBI Investor Awareness Test Certification</h3>
+              <p class="mt-1 text-sm text-muted">Completed online exams and earned certification offered by NISM.</p>
+            </div>
+          </li>
+
+          <li class="pl-6 sm:pl-8 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent2 bg-bg"></span>
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <span class="font-mono text-xs text-accent2">Scholarship</span>
+              <h3 class="mt-1 font-display text-lg font-bold">Reliance Foundation Undergraduate Scholarships</h3>
+              <p class="mt-1 text-sm text-muted">Submitted full application and prepared for the aptitude evaluation test.</p>
+            </div>
+          </li>
+
+          <li class="pl-6 sm:pl-8 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-[rgb(var(--c-muted))] bg-bg"></span>
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+              <span class="font-mono text-xs text-muted">2024 &ndash; 2025 (Class 11: 2023 &ndash; 2024)</span>
+              <h3 class="mt-1 font-display text-lg font-bold">Class 12 (PCM), ISC Board</h3>
+              <p class="mt-1 text-sm text-muted">Completed Higher Secondary in Science (Physics, Chemistry, Mathematics).</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES ==================== -->
+    <section id="services" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">05 / Freelance Services</p>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">How I can help your business</h2>
+          <p class="mt-3 max-w-2xl text-sm sm:text-base text-muted">
+            Practical, mobile-first websites and local Meta Ads setups designed to make it easy for customers to find you and reach out on WhatsApp.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2">
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <span class="font-mono text-xs text-accent">01</span>
+            <h3 class="mt-2 font-display text-xl font-bold">Local Business Landing Pages</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Fast, mobile-first single-page sites ready to deploy on Netlify or Vercel — built cleanly for local shops, professionals, and service businesses.
+            </p>
+          </article>
+
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <span class="font-mono text-xs text-accent">02</span>
+            <h3 class="mt-2 font-display text-xl font-bold">Hospitality &amp; Clinic Websites</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Structured layouts for hotels, lawns, venues, and clinics with clean photo galleries, Google Maps directions, and direct WhatsApp inquiry buttons.
+            </p>
+          </article>
+
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <span class="font-mono text-xs text-accent2">03</span>
+            <h3 class="mt-2 font-display text-xl font-bold">Meta Ads (Facebook &amp; Instagram)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Targeted local awareness and WhatsApp-focused inquiry/lead campaigns paired with business landing pages — creative planning, audience setup, and campaign execution.
+            </p>
+          </article>
+
+          <article class="glass-card card-lift rounded-2xl p-6 reveal">
+            <span class="font-mono text-xs text-accent2">04</span>
+            <h3 class="mt-2 font-display text-xl font-bold">Interactive Frontend Microsites</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              Custom animations, interactive forms, quizzes, calculators, and responsive UI prototypes crafted for engaging web experiences.
+            </p>
+          </article>
+        </div>
+
+        <!-- Highlighted Combo Strip -->
+        <div class="mt-6 rounded-2xl border border-accent/35 bg-gradient-to-r from-accent/15 via-surface to-accent2/15 p-6 sm:p-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between reveal">
+          <div>
+            <span class="inline-block rounded-full bg-accent/20 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">Popular Combo</span>
+            <h3 class="mt-2 font-display text-xl font-bold">Website + Meta Ads Setup</h3>
+            <p class="mt-1 text-sm text-muted max-w-2xl">
+              Pair a fast mobile-friendly landing page (with Google Maps &amp; WhatsApp inquiry) with a local Facebook &amp; Instagram campaign setup so visitors can reach you directly.
+            </p>
+          </div>
+          <a href="#contact" id="comboCta" class="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-onaccent hover:opacity-90 transition-opacity">
+            Discuss This Combo
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="py-16 sm:py-24 border-t b-hair bg-surface/40">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <!-- Left info -->
+          <div class="lg:col-span-5 reveal">
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent">06 / Contact</p>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight">Let&rsquo;s build something useful</h2>
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-muted">
+              Need a website for your business, want to launch a local Meta Ads (Facebook &amp; Instagram) inquiry campaign, or looking to collaborate on a web or creative project? Drop a message and I&rsquo;ll get back to you.
+            </p>
+
+            <div class="mt-8">
+              <p class="font-mono text-xs uppercase tracking-wider text-muted mb-3">Quick Links</p>
+              <!--
+                ================================================================
+                TODO — REPLACE THESE PLACEHOLDER `#` LINKS WITH YOUR REAL DETAILS:
+                1. Email:    href="mailto:your-real-email@example.com"
+                2. GitHub:   href="https://github.com/your-username"
+                3. LinkedIn: href="https://www.linkedin.com/in/your-username/"
+                4. WhatsApp: href="https://wa.me/91XXXXXXXXXX"
+                (Remove the `data-placeholder` click handler notice automatically once replaced.)
+                ================================================================
+              -->
+              <div class="flex flex-wrap gap-3">
+                <a href="#" class="social-link grid h-11 w-11 place-items-center rounded-xl border b-hair bg-card/80 text-muted hover:text-accent hover:border-accent/60 transition-colors" aria-label="Email Niraj Kumar" title="Email (add your email address)">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
+                </a>
+                <a href="#" class="social-link grid h-11 w-11 place-items-center rounded-xl border b-hair bg-card/80 text-muted hover:text-accent hover:border-accent/60 transition-colors" aria-label="GitHub profile" title="GitHub (add your profile URL)">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg>
+                </a>
+                <a href="#" class="social-link grid h-11 w-11 place-items-center rounded-xl border b-hair bg-card/80 text-muted hover:text-accent hover:border-accent/60 transition-colors" aria-label="LinkedIn profile" title="LinkedIn (add your profile URL)">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9h4v12H3V9zm7 0h3.8v1.65h.05c.53-.96 1.82-1.97 3.75-1.97 4 0 4.74 2.63 4.74 6.06V21h-4v-5.5c0-1.31-.02-3-1.83-3s-2.11 1.43-2.11 2.9V21h-4V9z"></path></svg>
+                </a>
+                <a href="#" class="social-link grid h-11 w-11 place-items-center rounded-xl border b-hair bg-card/80 text-muted hover:text-accent hover:border-accent/60 transition-colors" aria-label="WhatsApp chat" title="WhatsApp (add wa.me link)">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                </a>
+              </div>
+              <p class="mt-2.5 text-[11px] font-mono text-muted">Placeholder links — update in index.html before publishing.</p>
+            </div>
+          </div>
+
+          <!-- Right contact form -->
+          <div class="lg:col-span-7 reveal">
+            <!--
+              ================================================================
+              BACKEND WIRING (Formspree or Web3Forms):
+              This form currently runs client-side validation + a demo toast.
+              - Formspree: set action="https://formspree.io/f/YOUR_FORM_ID" method="POST"
+                and let the submit handler POST via fetch() with Accept: application/json.
+              - Web3Forms: set action="https://api.web3forms.com/submit" method="POST"
+                and add <input type="hidden" name="access_key" value="YOUR_KEY" />.
+              ================================================================
+            -->
+            <form id="contactForm" class="glass-card rounded-2xl p-6 sm:p-8 space-y-5" novalidate>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="name" class="block text-sm font-medium mb-1.5">Your Name <span class="text-accent">*</span></label>
+                  <input id="name" name="name" type="text" required autocomplete="name" placeholder="e.g. Rahul Kumar" class="w-full rounded-xl border b-hair bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent" />
+                  <p class="field-error mt-1 hidden text-xs text-rose-400" id="errName"></p>
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium mb-1.5">Email Address <span class="text-accent">*</span></label>
+                  <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="w-full rounded-xl border b-hair bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent" />
+                  <p class="field-error mt-1 hidden text-xs text-rose-400" id="errEmail"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="projectType" class="block text-sm font-medium mb-1.5">Project Type</label>
+                <select id="projectType" name="projectType" class="w-full rounded-xl border b-hair bg-bg px-4 py-3 text-sm text-ink focus:border-accent">
+                  <option value="Business Website / Landing Page">Business Website / Landing Page</option>
+                  <option value="Meta Ads (Facebook & Instagram)">Meta Ads (Facebook &amp; Instagram)</option>
+                  <option value="Website + Meta Ads Combo">Website + Meta Ads Combo</option>
+                  <option value="Interactive Microsite / Other">Interactive Microsite / Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-medium mb-1.5">Message <span class="text-accent">*</span></label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell me briefly about your business, goal, or timeline..." class="w-full rounded-xl border b-hair bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-accent resize-y"></textarea>
+                <p class="field-error mt-1 hidden text-xs text-rose-400" id="errMessage"></p>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-onaccent hover:opacity-90 transition-opacity">
+                Send Message
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t b-hair bg-bg">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs sm:text-sm text-muted">
+        &copy; 2026 Niraj Kumar &middot; Built with HTML, Tailwind CSS &amp; JavaScript
+      </p>
+      <a href="#top" class="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-lg border b-hair bg-surface/70 px-3 py-1.5 font-mono text-xs text-muted hover:text-ink hover:border-accent/60 transition-colors" aria-label="Back to top">
+        Back to top
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-[90] max-w-sm translate-y-4 opacity-0 rounded-xl border border-accent/40 bg-surface px-4 py-3 text-sm text-ink shadow-2xl transition-all duration-300">
+    <div class="flex items-start gap-2.5">
+      <span id="toastDot" class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent"></span>
+      <p id="toastText"></p>
+    </div>
+  </div>
+
+  <!-- ==================== VANILLA JS ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.documentElement;
+
+      // 1. Dark / Light Theme Toggle (persisted in localStorage)
+      var themeBtn = document.getElementById('themeToggle');
+      var iconSun = document.getElementById('iconSun');
+      var iconMoon = document.getElementById('iconMoon');
+
+      function syncThemeUI() {
+        var isLight = root.classList.contains('light');
+        iconSun.classList.toggle('hidden', isLight);
+        iconMoon.classList.toggle('hidden', !isLight);
+        themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+      }
+      syncThemeUI();
+
+      themeBtn.addEventListener('click', function () {
+        var isLight = root.classList.toggle('light');
+        try {
+          localStorage.setItem('nk-theme', isLight ? 'light' : 'dark');
+        } catch (e) {}
+        syncThemeUI();
+      });
+
+      // 2. Mobile Navigation Drawer
+      var menuBtn = document.getElementById('menuBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var menuOpenIcon = document.getElementById('menuOpenIcon');
+      var menuCloseIcon = document.getElementById('menuCloseIcon');
+
+      function setMenuOpen(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        menuOpenIcon.classList.toggle('hidden', open);
+        menuCloseIcon.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      menuBtn.addEventListener('click', function () {
+        setMenuOpen(mobileMenu.classList.contains('hidden'));
+      });
+
+      mobileMenu.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () { setMenuOpen(false); });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenuOpen(false);
+      });
+
+      // 3. Scroll-Reveal Animations (IntersectionObserver)
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var io = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // 4. Projects Category Filter Tabs
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var projectCards = document.querySelectorAll('.project-card');
+      var filterStatus = document.getElementById('filterStatus');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+
+          var shown = 0;
+          projectCards.forEach(function (card) {
+            var match = selected === 'all' || card.getAttribute('data-category') === selected;
+            card.classList.toggle('hidden', !match);
+            if (match) {
+              shown++;
+              card.classList.add('is-visible');
+            }
+          });
+
+          filterStatus.textContent = 'Showing ' + shown + (shown === 1 ? ' project' : ' projects');
+        });
+      });
+
+      // 5. Toast Helper
+      var toast = document.getElementById('toast');
+      var toastText = document.getElementById('toastText');
+      var toastDot = document.getElementById('toastDot');
+      var toastTimer;
+
+      function showToast(message, isError) {
+        toastText.textContent = message;
+        toastDot.className = 'mt-1.5 h-2 w-2 shrink-0 rounded-full ' + (isError ? 'bg-rose-400' : 'bg-accent');
+        toast.classList.remove('translate-y-4', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('translate-y-4', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 4200);
+      }
+
+      // Pre-select Combo in contact form when clicking combo CTA
+      var comboCta = document.getElementById('comboCta');
+      var projectType = document.getElementById('projectType');
+      if (comboCta && projectType) {
+        comboCta.addEventListener('click', function () {
+          projectType.value = 'Website + Meta Ads Combo';
+        });
+      }
+
+      // Friendly notice for placeholder `#` social links
+      document.querySelectorAll('.social-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (link.getAttribute('href') === '#') {
+            e.preventDefault();
+            showToast('Placeholder link — replace href="#" in index.html with your real contact URL.', false);
+          }
+        });
+      });
+
+      // 6. Contact Form Client-Side Validation & Demo Submission Toast
+      var form = document.getElementById('contactForm');
+      var nameInput = document.getElementById('name');
+      var emailInput = document.getElementById('email');
+      var messageInput = document.getElementById('message');
+      var errName = document.getElementById('errName');
+      var errEmail = document.getElementById('errEmail');
+      var errMessage = document.getElementById('errMessage');
+
+      function setError(input, errEl, msg) {
+        errEl.textContent = msg;
+        errEl.classList.toggle('hidden', !msg);
+        input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = nameInput.value.trim();
+        var email = emailInput.value.trim();
+        var message = messageInput.value.trim();
+        var valid = true;
+
+        if (name.length < 2) {
+          setError(nameInput, errName, 'Please enter your name (at least 2 characters).');
+          valid = false;
+        } else {
+          setError(nameInput, errName, '');
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setError(emailInput, errEmail, 'Please enter a valid email address.');
+          valid = false;
+        } else {
+          setError(emailInput, errEmail, '');
+        }
+
+        if (message.length < 10) {
+          setError(messageInput, errMessage, 'Please write a short message (at least 10 characters).');
+          valid = false;
+        } else {
+          setError(messageInput, errMessage, '');
+        }
+
+        if (!valid) {
+          showToast('Please fix the highlighted fields and try again.', true);
+          return;
+        }
+
+        /*
+          To wire Formspree or Web3Forms later, replace the reset/toast below with:
+          fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+            .then(function (r) { if (!r.ok) throw new Error(); form.reset(); showToast('Message sent! Thanks for reaching out.'); })
+            .catch(function () { showToast('Could not send message. Please try again.', true); });
+        */
+        form.reset();
+        showToast('Thanks, ' + name + '! Demo form validated — wire Formspree or Web3Forms to receive live submissions.', false);
+      });
+    })();
+  </script>
+</body>
+</html>
